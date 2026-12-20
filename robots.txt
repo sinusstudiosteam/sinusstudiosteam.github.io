@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sinusstudiosteam.github.io/sitemap.xml
