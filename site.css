@@ -65,3 +65,31 @@ body.rtl{font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:16px;line-heigh
 .rtl .social-card{direction:rtl;text-align:right}
 .rtl .social-heading h2{letter-spacing:0}
 @media(max-width:700px){.social-section{padding-top:70px;padding-bottom:75px}.social-grid{grid-template-columns:1fr;gap:12px}.social-card{padding:17px}.social-heading{margin-bottom:27px}}
+/* SINUS OFFICIAL CONTACT EMAIL */
+.footer-contact-email {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 22px auto;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--soft);
+    font-size: 13px;
+}
+.footer-contact-email a {
+    color: var(--lime);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.footer-contact-email a:hover {
+    text-decoration: underline;
+}
+.rtl .footer-contact-email {
+    direction: rtl;
+}
