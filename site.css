@@ -45,3 +45,23 @@ body.rtl{font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:16px;line-heigh
 .social-bar-links a span{color:var(--lime)}
 .rtl .social-bar{direction:rtl}.rtl .social-bar-title,.rtl .social-bar-links a{letter-spacing:0}
 @media(max-width:700px){.social-bar{align-items:flex-start;flex-direction:column;gap:13px;padding-bottom:22px}.social-bar-links{gap:8px}.social-bar-links a{padding:8px 12px}}
+/* SINUS SOCIAL EXPERIENCE */
+.social-section{padding-top:100px;padding-bottom:105px}
+.social-heading{text-align:center;margin:0 auto 38px;max-width:650px}
+.social-heading h2{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.04em;margin:12px 0}
+.social-heading p{color:var(--soft);font-size:14px;line-height:1.9}
+.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.social-card{display:flex;align-items:center;gap:15px;min-width:0;padding:23px 20px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025);text-decoration:none!important;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.social-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.055);border-color:var(--lime)}
+.social-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.07);font-size:14px;font-weight:900;letter-spacing:-.04em;color:white}
+.social-instagram .social-icon{background:linear-gradient(135deg,#7543a5,#d44e82,#e99b55)}
+.social-youtube .social-icon{background:#d92735}
+.social-tiktok .social-icon{background:#172a31;color:#83edf0}
+.social-info{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.social-info strong{font-size:15px;color:var(--text);font-weight:800}
+.social-info small{font-size:11px;color:var(--soft);overflow-wrap:anywhere}
+.social-arrow{font-size:20px;color:var(--lime);transition:transform .2s}
+.social-card:hover .social-arrow{transform:translate(3px,-3px)}
+.rtl .social-card{direction:rtl;text-align:right}
+.rtl .social-heading h2{letter-spacing:0}
+@media(max-width:700px){.social-section{padding-top:70px;padding-bottom:75px}.social-grid{grid-template-columns:1fr;gap:12px}.social-card{padding:17px}.social-heading{margin-bottom:27px}}
