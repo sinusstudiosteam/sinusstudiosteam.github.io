@@ -36,3 +36,12 @@ body.rtl{font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:16px;line-heigh
 @media(max-width:700px){.rtl .hero h1,.rtl .game-hero h1{font-size:clamp(39px,11vw,59px);line-height:1.4}.rtl .section-heading h2,.rtl .studio-band h2,.rtl .closing-cta h2{font-size:clamp(30px,9vw,39px);line-height:1.45}.rtl .game-feature-copy h3{font-size:44px}.rtl .hero-description,.rtl .section-heading>p{font-size:14px;line-height:2.05}}
 /* SINUS YOUTUBE TEASER */
 .trailer-section{position:relative;padding-top:90px}.trailer-section .section-heading{margin-bottom:30px}.trailer-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#05080d;box-shadow:0 30px 80px rgba(0,0,0,.28)}.trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.trailer-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;color:var(--soft);font-size:10px;letter-spacing:.12em}.trailer-meta a{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:0}.rtl .trailer-meta{direction:rtl;letter-spacing:0}.rtl .trailer-meta a{letter-spacing:0}@media(max-width:700px){.trailer-section{padding-top:70px;padding-bottom:80px}.trailer-frame{border-radius:18px}.trailer-meta{align-items:flex-start;flex-direction:column;gap:9px}}
+/* SINUS SOCIAL LINKS v1 */
+.social-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 0 24px}
+.social-bar-title{font-size:10px;font-weight:800;color:var(--soft);letter-spacing:.12em;text-transform:uppercase}
+.social-bar-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.social-bar-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;font-weight:700;transition:border-color .2s,color .2s,transform .2s}
+.social-bar-links a:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.social-bar-links a span{color:var(--lime)}
+.rtl .social-bar{direction:rtl}.rtl .social-bar-title,.rtl .social-bar-links a{letter-spacing:0}
+@media(max-width:700px){.social-bar{align-items:flex-start;flex-direction:column;gap:13px;padding-bottom:22px}.social-bar-links{gap:8px}.social-bar-links a{padding:8px 12px}}
