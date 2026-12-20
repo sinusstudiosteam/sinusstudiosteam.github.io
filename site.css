@@ -140,3 +140,83 @@ html[dir="rtl"] .footer-contact-row > span {
         padding: 16px 0;
     }
 }
+
+/* SINUS HUMAN + AI DEVELOPMENT NOTE v2 */
+#the-story {
+    padding-bottom: 64px;
+}
+
+.development-note-card {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    margin: 22px 0 0;
+    padding: 19px 23px;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--lime);
+    border-radius: 18px;
+    background: linear-gradient(
+        125deg,
+        rgba(16, 27, 43, .92),
+        rgba(12, 20, 33, .78)
+    );
+}
+
+.development-note-label {
+    color: var(--lime);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.development-note-card .development-note {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+.rtl .development-note-card {
+    direction: rtl;
+    text-align: right;
+}
+
+.rtl .development-note-label {
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.rtl .development-note-card .development-note {
+    text-align: right;
+    font-size: 13px;
+}
+
+.feature-section {
+    padding-top: 82px;
+}
+
+@media(max-width:700px) {
+    #the-story {
+        padding-bottom: 48px;
+    }
+
+    .development-note-card {
+        margin-top: 18px;
+        padding: 15px 16px;
+        border-radius: 14px;
+    }
+
+    .development-note-card .development-note {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .feature-section {
+        padding-top: 58px;
+    }
+}
