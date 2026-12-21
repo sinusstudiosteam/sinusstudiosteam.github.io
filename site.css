@@ -240,3 +240,485 @@ body{font-family:var(--sans);line-height:1.72;text-rendering:optimizeLegibility;
         align-items: flex-start;
     }
 }
+
+/* SINUS STEAM-STYLE GAMEPLAY GALLERY START */
+.steam-gallery-section {
+    padding-top: 88px;
+    padding-bottom: 84px;
+}
+
+.steam-gallery-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+.steam-gallery-title h2 {
+    margin: 12px 0 9px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    font-weight: 850;
+}
+
+.steam-gallery-title h2 em {
+    color: var(--lime);
+    font-style: normal;
+}
+
+.steam-gallery-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.steam-gallery-top-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+}
+
+.steam-gallery-counter {
+    margin-right: 9px;
+    color: #a8b7c8;
+    font: 10px ui-monospace, monospace;
+    letter-spacing: .12em;
+    white-space: nowrap;
+}
+
+.steam-gallery-arrow,
+.steam-gallery-strip-arrow,
+.steam-lightbox-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex: none;
+    border: 1px solid rgba(188,211,235,.18);
+    border-radius: 50%;
+    background: rgba(8,13,23,.82);
+    color: #ecf2f8;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, color .2s, transform .2s;
+}
+
+.steam-gallery-arrow:hover,
+.steam-gallery-strip-arrow:hover,
+.steam-lightbox-arrow:hover {
+    border-color: var(--lime);
+    background: rgba(199,243,107,.12);
+    color: var(--lime);
+    transform: scale(1.04);
+}
+
+.steam-gallery-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 690px;
+    overflow: hidden;
+    border: 1px solid rgba(188,211,235,.16);
+    border-radius: 23px;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(54,78,111,.22), transparent 65%),
+        #03070d;
+    box-shadow: 0 28px 75px rgba(0,0,0,.28);
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.steam-gallery-main-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.steam-gallery-stage-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(3,7,13,.12), transparent 20%, transparent 72%, rgba(3,7,13,.68));
+}
+
+.steam-gallery-stage-prev,
+.steam-gallery-stage-next {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 48px;
+    height: 48px;
+    transform: translateY(-50%);
+    background: rgba(5,10,18,.76);
+    backdrop-filter: blur(12px);
+}
+
+.steam-gallery-stage-prev { left: 17px; }
+.steam-gallery-stage-next { right: 17px; }
+
+.steam-gallery-stage-prev:hover,
+.steam-gallery-stage-next:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.steam-gallery-stage-meta {
+    position: absolute;
+    z-index: 2;
+    right: 23px;
+    bottom: 19px;
+    left: 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: rgba(237,243,249,.8);
+    font: 9px ui-monospace, monospace;
+    letter-spacing: .13em;
+    pointer-events: none;
+}
+
+.steam-gallery-expand {
+    padding: 10px 13px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    background: rgba(5,10,18,.68);
+    color: #fff;
+    font: inherit;
+    letter-spacing: .08em;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(12px);
+    transition: border-color .2s, color .2s;
+}
+
+.steam-gallery-expand:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+.steam-gallery-strip-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0,1fr) 42px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.steam-gallery-strip-arrow {
+    width: 38px;
+    height: 38px;
+    color: #a8b7c8;
+    font-size: 23px;
+}
+
+.steam-gallery-thumbs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(150px, 18vw, 215px);
+    gap: 12px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px 3px 12px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+    user-select: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.steam-gallery-thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.steam-gallery-thumbs.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.steam-gallery-thumb {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(188,211,235,.15);
+    border-radius: 12px;
+    background: #101b2b;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: border-color .2s, background .2s, transform .2s;
+}
+
+.steam-gallery-thumb:hover {
+    transform: translateY(-2px);
+    border-color: rgba(199,243,107,.58);
+}
+
+.steam-gallery-thumb[aria-pressed="true"] {
+    border: 2px solid var(--lime);
+    padding: 3px;
+    background: rgba(199,243,107,.09);
+    box-shadow: 0 0 0 2px rgba(199,243,107,.08);
+}
+
+.steam-thumb-image {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #03070d;
+}
+
+.steam-thumb-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+.steam-thumb-number {
+    display: block;
+    padding: 7px 5px 4px;
+    color: #94a4b7;
+    font: 8px ui-monospace, monospace;
+    letter-spacing: .13em;
+}
+
+.steam-gallery-thumb[aria-pressed="true"] .steam-thumb-number {
+    color: var(--lime);
+}
+
+.steam-gallery-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 9px;
+    color: #74869a;
+    font: 8px ui-monospace, monospace;
+    letter-spacing: .13em;
+}
+
+.steam-gallery-lightbox[hidden] {
+    display: none;
+}
+
+.steam-gallery-lightbox:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(2,5,10,.97);
+    backdrop-filter: blur(18px);
+}
+
+.steam-lightbox-panel {
+    width: min(1480px, 100%);
+    margin: auto;
+}
+
+.steam-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    color: #bdc9d7;
+    font: 10px ui-monospace, monospace;
+    letter-spacing: .12em;
+}
+
+.steam-lightbox-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.steam-lightbox-actions button {
+    padding: 10px 13px;
+    border: 1px solid rgba(188,211,235,.2);
+    border-radius: 999px;
+    background: #101b2b;
+    color: #eaf0f7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.steam-lightbox-actions button:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+.steam-lightbox-view {
+    display: grid;
+    grid-template-columns: 48px minmax(0,1fr) 48px;
+    align-items: center;
+    gap: 15px;
+}
+
+.steam-lightbox-view img {
+    display: block;
+    width: 100%;
+    max-height: 79vh;
+    object-fit: contain;
+    border: 1px solid rgba(188,211,235,.13);
+    border-radius: 12px;
+    background: #02050a;
+    user-select: none;
+}
+
+.steam-lightbox-arrow {
+    width: 44px;
+    height: 44px;
+}
+
+.steam-lightbox-hint {
+    margin: 15px 0 0;
+    text-align: center;
+    color: #77899e;
+    font: 8px ui-monospace, monospace;
+    letter-spacing: .13em;
+}
+
+.steam-gallery-lightbox:fullscreen {
+    padding: 20px;
+    background: #02050a;
+}
+
+@media(max-width:800px) {
+    .steam-gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .steam-gallery-top-controls {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .steam-gallery-stage {
+        border-radius: 17px;
+    }
+
+    .steam-gallery-stage-prev { left: 9px; }
+    .steam-gallery-stage-next { right: 9px; }
+
+    .steam-gallery-stage-prev,
+    .steam-gallery-stage-next {
+        width: 38px;
+        height: 38px;
+    }
+
+    .steam-gallery-thumbs {
+        grid-auto-columns: 190px;
+    }
+}
+
+@media(max-width:600px) {
+    .steam-gallery-section {
+        padding-top: 65px;
+        padding-bottom: 67px;
+    }
+
+    .steam-gallery-title h2 {
+        font-size: 35px;
+    }
+
+    .steam-gallery-stage {
+        aspect-ratio: 16 / 10;
+    }
+
+    .steam-gallery-stage-meta {
+        right: 12px;
+        bottom: 11px;
+        left: 12px;
+        font-size: 7px;
+    }
+
+    .steam-gallery-expand {
+        padding: 8px 10px;
+        font-size: 8px;
+    }
+
+    .steam-gallery-strip-row {
+        grid-template-columns: 33px minmax(0,1fr) 33px;
+        gap: 6px;
+    }
+
+    .steam-gallery-strip-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+
+    .steam-gallery-thumbs {
+        grid-auto-columns: 68%;
+        gap: 9px;
+    }
+
+    .steam-gallery-footer {
+        flex-direction: column;
+        font-size: 7px;
+    }
+
+    .steam-gallery-lightbox:not([hidden]) {
+        padding: 10px;
+    }
+
+    .steam-lightbox-view {
+        grid-template-columns: 32px minmax(0,1fr) 32px;
+        gap: 5px;
+    }
+
+    .steam-lightbox-arrow {
+        width: 31px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .steam-lightbox-view img {
+        max-height: 75vh;
+        border-radius: 7px;
+    }
+
+    .steam-lightbox-actions button {
+        padding: 8px;
+        font-size: 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .steam-gallery-thumb,
+    .steam-gallery-arrow,
+    .steam-gallery-strip-arrow,
+    .steam-gallery-expand {
+        transition: none !important;
+    }
+
+    .steam-gallery-thumbs {
+        scroll-behavior: auto;
+    }
+}
+/* SINUS STEAM-STYLE GAMEPLAY GALLERY END */
